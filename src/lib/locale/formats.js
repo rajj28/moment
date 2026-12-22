@@ -42,7 +42,8 @@ export function longDateFormat(key) {
         .join('');
 
     if (!formatCache) {
-        formatCache = this._longDateFormatCache = {};
+        formatCache = {};
+        this._longDateFormatCache = formatCache;
     }
     formatCache[key] = {
         formatUpper: formatUpper,
