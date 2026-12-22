@@ -18,7 +18,7 @@ export function configFromStringAndArray(config) {
 
     if (configfLen === 0) {
         getParsingFlags(config).invalidFormat = true;
-        config._d = new Date(NaN);
+        config._d = new Date(Number.NaN);
         return;
     }
 
