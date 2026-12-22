@@ -12,7 +12,7 @@ export function configFromObject(config) {
     config._a = map(
         [i.year, i.month, dayOrDate, i.hour, i.minute, i.second, i.millisecond],
         function (obj) {
-            return obj && parseInt(obj, 10);
+            return obj && Number.parseInt(obj, 10);
         }
     );
 
