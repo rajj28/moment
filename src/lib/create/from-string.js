@@ -126,20 +126,20 @@ function extractFromRFC2822Strings(
     var result = [
         untruncateYear(yearStr),
         defaultLocaleMonthsShort.indexOf(monthStr),
-        parseInt(dayStr, 10),
-        parseInt(hourStr, 10),
-        parseInt(minuteStr, 10),
+        Number.parseInt(dayStr, 10),
+        Number.parseInt(hourStr, 10),
+        Number.parseInt(minuteStr, 10),
     ];
 
     if (secondStr) {
-        result.push(parseInt(secondStr, 10));
+        result.push(Number.parseInt(secondStr, 10));
     }
 
     return result;
 }
 
 function untruncateYear(yearStr) {
-    var year = parseInt(yearStr, 10);
+    var year = Number.parseInt(yearStr, 10);
     if (year <= 49) {
         return 2000 + year;
     } else if (year <= 999) {
@@ -182,7 +182,7 @@ function calculateOffset(obsOffset, militaryOffset, numOffset) {
         // the only allowed military tz is Z
         return 0;
     } else {
-        var hm = parseInt(numOffset, 10),
+        var hm = Number.parseInt(numOffset, 10),
             m = hm % 100,
             h = (hm - m) / 100;
         return h * 60 + m;
