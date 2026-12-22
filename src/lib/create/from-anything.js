@@ -72,7 +72,7 @@ function configFromInput(config) {
         configFromString(config);
     } else if (isArray(input)) {
         config._a = map(input.slice(0), function (obj) {
-            return parseInt(obj, 10);
+            return Number.parseInt(obj, 10);
         });
         configFromArray(config);
     } else if (isObject(input)) {
