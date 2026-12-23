@@ -56,9 +56,7 @@ export default moment.defineLocale('sv', {
                       ? ':a'
                       : b === 2
                         ? ':a'
-                        : b === 3
-                          ? ':e'
-                          : ':e';
+                        : ':e';
         return number + output;
     },
     week: {
