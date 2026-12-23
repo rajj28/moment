@@ -30,7 +30,7 @@ export function createDuration(input, key) {
             d: input._days,
             M: input._months,
         };
-    } else if (isNumber(input) || !isNaN(+input)) {
+    } else if (isNumber(input) || !Number.isNaN(+input)) {
         duration = {};
         if (key) {
             duration[key] = +input;
@@ -95,9 +95,11 @@ function parseIso(inp, sign) {
     // We'd normally use ~~inp for this, but unfortunately it also
     // converts floats to ints.
     // inp may be undefined, so careful calling replace on it.
-    var res = inp && parseFloat(inp.replace(',', '.'));
+    var res = inp && Number.parseFloat(inp.replace(',', '.'));
     // apply sign while we're at it
-    return (isNaN(res) ? 0 : res) * sign;
+    // Coerce before Number.isNaN: res may be undefined, and the global isNaN
+    // behaved as Number.isNaN(+res), so this keeps the result 0 for a missing input.
+    return (Number.isNaN(+res) ? 0 : res) * sign;
 }
 
 function positiveMomentsDifference(base, other) {
