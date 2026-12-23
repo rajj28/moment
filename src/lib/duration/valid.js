@@ -25,7 +25,7 @@ export default function isDurationValid(m) {
             hasOwnProp(m, key) &&
             !(
                 indexOf.call(ordering, key) !== -1 &&
-                (m[key] == null || !isNaN(m[key]))
+                (m[key] == null || !Number.isNaN(+m[key]))
             )
         ) {
             return false;
@@ -37,7 +37,7 @@ export default function isDurationValid(m) {
             if (unitHasDecimal) {
                 return false; // only allow non-integers for smallest unit
             }
-            if (parseFloat(m[ordering[i]]) !== toInt(m[ordering[i]])) {
+            if (Number.parseFloat(m[ordering[i]]) !== toInt(m[ordering[i]])) {
                 unitHasDecimal = true;
             }
         }
@@ -51,5 +51,5 @@ export function isValid() {
 }
 
 export function createInvalid() {
-    return createDuration(NaN);
+    return createDuration(Number.NaN);
 }
