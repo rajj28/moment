@@ -64,7 +64,7 @@ export default moment.defineLocale('ja', {
     ],
     eraYearOrdinalRegex: /(元|\d+)年/,
     eraYearOrdinalParse: function (input, match) {
-        return match[1] === '元' ? 1 : parseInt(match[1] || input, 10);
+        return match[1] === '元' ? 1 : Number.parseInt(match[1] || input, 10);
     },
     months: '1月_2月_3月_4月_5月_6月_7月_8月_9月_10月_11月_12月'.split('_'),
     monthsShort: '1月_2月_3月_4月_5月_6月_7月_8月_9月_10月_11月_12月'.split(
