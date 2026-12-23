@@ -10,7 +10,7 @@ function createAdder(direction, name) {
     return function (val, period) {
         var dur, tmp;
         //invert the arguments, but complain about it
-        if (period !== null && !isNaN(+period)) {
+        if (period !== null && !Number.isNaN(+period)) {
             deprecateSimple(
                 name,
                 'moment().' +
