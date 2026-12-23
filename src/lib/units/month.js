@@ -22,8 +22,8 @@ import getParsingFlags from '../create/parsing-flags';
 import { isLeapYear } from '../utils/is-leap-year';
 
 export function daysInMonth(year, month) {
-    if (isNaN(year) || isNaN(month)) {
-        return NaN;
+    if (Number.isNaN(+year) || Number.isNaN(+month)) {
+        return Number.NaN;
     }
     var modMonth = mod(month, 12);
     year += (month - modMonth) / 12;
