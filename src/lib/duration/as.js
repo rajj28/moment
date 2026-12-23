@@ -3,7 +3,7 @@ import { normalizeUnits } from '../units/aliases';
 
 export function as(units) {
     if (!this.isValid()) {
-        return NaN;
+        return Number.NaN;
     }
     var days,
         months,
