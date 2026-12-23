@@ -37,8 +37,8 @@ function processPastTime(string) {
  * @returns {boolean}
  */
 function eifelerRegelAppliesToNumber(number) {
-    number = parseInt(number, 10);
-    if (isNaN(number)) {
+    number = Number.parseInt(number, 10);
+    if (Number.isNaN(number)) {
         return false;
     }
     if (number < 0) {
