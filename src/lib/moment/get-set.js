@@ -18,7 +18,7 @@ export function makeGetSet(unit, keepTime) {
 
 export function get(mom, unit) {
     if (!mom.isValid()) {
-        return NaN;
+        return Number.NaN;
     }
 
     var d = mom._d,
@@ -42,14 +42,14 @@ export function get(mom, unit) {
         case 'FullYear':
             return isUTC ? d.getUTCFullYear() : d.getFullYear();
         default:
-            return NaN; // Just in case
+            return Number.NaN; // Just in case
     }
 }
 
 export function set(mom, unit, value) {
     var d, isUTC, year, month, date;
 
-    if (!mom.isValid() || isNaN(value)) {
+    if (!mom.isValid() || Number.isNaN(+value)) {
         return;
     }
 
