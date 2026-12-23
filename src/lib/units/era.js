@@ -52,7 +52,7 @@ addParseToken(['yo'], function (input, array, config, token) {
     if (config._locale.eraYearOrdinalParse) {
         array[YEAR] = config._locale.eraYearOrdinalParse(input, match);
     } else {
-        array[YEAR] = parseInt(input, 10);
+        array[YEAR] = Number.parseInt(input, 10);
     }
 });
 
