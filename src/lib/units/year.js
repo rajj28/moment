@@ -49,7 +49,7 @@ addParseToken('YY', function (input, array) {
     array[YEAR] = hooks.parseTwoDigitYear(input);
 });
 addParseToken('Y', function (input, array) {
-    array[YEAR] = parseInt(input, 10);
+    array[YEAR] = Number.parseInt(input, 10);
 });
 
 // HELPERS
