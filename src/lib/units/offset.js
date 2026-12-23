@@ -127,7 +127,7 @@ export function getSetOffset(input, keepLocalTime, keepMinutes) {
     var offset = this._offset || 0,
         localAdjust;
     if (!this.isValid()) {
-        return input != null ? this : NaN;
+        return input != null ? this : Number.NaN;
     }
     if (input != null) {
         if (typeof input === 'string') {
