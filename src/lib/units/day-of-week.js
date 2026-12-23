@@ -89,8 +89,8 @@ function parseWeekday(input, locale) {
         return input;
     }
 
-    if (!isNaN(input)) {
-        return parseInt(input, 10);
+    if (!Number.isNaN(Number(input))) {
+        return Number.parseInt(input, 10);
     }
 
     input = locale.weekdaysParse(input);
@@ -105,7 +105,7 @@ function parseIsoWeekday(input, locale) {
     if (typeof input === 'string') {
         return locale.weekdaysParse(input) % 7 || 7;
     }
-    return isNaN(input) ? null : input;
+    return Number.isNaN(Number(input)) ? null : input;
 }
 
 // LOCALES
@@ -324,7 +324,7 @@ export function localeWeekdaysParse(weekdayName, format, strict) {
 
 export function getSetDayOfWeek(input) {
     if (!this.isValid()) {
-        return input != null ? this : NaN;
+        return input != null ? this : Number.NaN;
     }
 
     var day = get(this, 'Day');
@@ -338,7 +338,7 @@ export function getSetDayOfWeek(input) {
 
 export function getSetLocaleDayOfWeek(input) {
     if (!this.isValid()) {
-        return input != null ? this : NaN;
+        return input != null ? this : Number.NaN;
     }
     var weekday = (this.day() + 7 - this.localeData()._week.dow) % 7;
     return input == null ? weekday : this.add(input - weekday, 'd');
@@ -346,7 +346,7 @@ export function getSetLocaleDayOfWeek(input) {
 
 export function getSetISODayOfWeek(input) {
     if (!this.isValid()) {
-        return input != null ? this : NaN;
+        return input != null ? this : Number.NaN;
     }
 
     // behaves the same as moment#day except
